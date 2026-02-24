@@ -1,0 +1,65 @@
+<html>
+    <style>
+        #d1{
+            display:flex;
+            flex-wrap:wrap;
+            border:2px solid black;
+            gap:8px;
+            
+        }
+        .card {
+      height: 250px;
+      width: 240px;
+      border: 2px solid black;
+      border-radius: 8px;
+      padding: 8px;
+      margin: 10px;
+      background-color: white;
+    }
+    .img {
+      height: 150px;
+      width: 110px;
+    }
+
+    </style>
+    <body><div id="d1">
+        <script>
+            function gentable(products) {
+            var main = document.getElementById("d1");
+            main.innerHTML = "";
+            products.forEach(function(product) {
+                var card = document.createElement("div");
+                card.setAttribute("class", "card");
+
+                var title = document.createElement("h3");
+                title.innerText = product.title;
+                card.appendChild(title);
+
+                var img = document.createElement("img");
+                img.setAttribute("class","img")
+                img.src = product.thumbnail;
+                card.appendChild(img);
+
+                main.appendChild(card);
+            });
+        }
+        
+
+
+                
+            function products(){
+                fetch(" https://dummyjson.com/products")
+                .then(function(response){
+                    return response.json()
+
+                })
+                .then(function(data){
+                    console.log(data)
+                    gentable(data.products)
+                })
+            }
+            products()
+            
+        </script>
+    </body>
+</html>
